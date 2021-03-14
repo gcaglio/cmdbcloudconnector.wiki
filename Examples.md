@@ -101,16 +101,43 @@ g. Start the cmdbuild tomcat installation with the command
     Using CATALINA_PID:    /home/demouser/cmdbuild_30/bin/catalina.pid
     Tomcat started.
 `
+h.  Now you can access CMDBuild at the address  :  http://<linux_host_ipaddress>:8080/cmdbuild/ui/#login
+    Default admin username : `admin`
+    Default admin password : `admin`
+    _Please consider changing the default credential, especially if the linux host is publicly (via internet) or widely accessible (in corporate LAN)_
 
-### 3. Install the Azure CLI
+### 3. Create the classes for the data model
+In this step you will create the CMDB data structures for importing the discovered data (eg: virtual machines, subscriptions, databases, and so on).
+**_Please refer to the 'datamodel' wiki page for the table descripting every single class._**
 
-### 4. Install CmdbCloudConnector
+To create classes for the datamodel you need to switch to the "administration module" of the CMDB clicking on the "gear icon" in the top-right.
+On the left menu, click **Classes>Standard** and then click the "+ Add class" button in the right panel to add a new class.
+Please note that you need to create a class for every object in the 'datamodel' wiki page you're interested into (eg: if you want to discover and import Azure resources only, you have to create classes for the Azure datamodel only). 
 
-### 5. Schedule CmdbCloudConnector export jobs
+Please pay attention creating the classes for the field names, type, and everything.
 
-### 6. Configure CMDBuild import job 
 
-### 7. Discover the data models in the CMDBuild
+### 4. Install the Azure CLI
+To discover Azure objects you need to install the Azure CLI, used by the _cmdbcloudconnector_ scripts.
+You need to install the package and configure che login account.
+1. install the package on the linux host with the command :
+   `demouser@SRFBOOK2:~$ sudo apt-get install azure-cli`
+
+2. configure account login of the Azure CLI with the command :
+   `demouser@SRFBOOK2:~$ az login`   
+   _You will be requested to open a browser to a specific URL and enter e machine identification code provided by the command line, than you need to login with your account or -better- with a service principal account_
+
+3. test azure cli with a simple command to list all the subscriptions :
+   `demouser@SRFBOOK2:~$ az subscriptions list`
+   _If everything's ok, you will be prompted with a JSON list of all the subscription you or your service principal account is authorized to_
+
+### 5. Install CmdbCloudConnector
+
+### 6. Schedule CmdbCloudConnector export jobs
+
+### 7. Configure CMDBuild import job 
+
+### 8. Discover the data models in the CMDBuild
 
 
 
