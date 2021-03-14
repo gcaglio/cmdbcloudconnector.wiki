@@ -12,12 +12,74 @@ This guide does not cover installing the Ubuntu operating system.
 The following steps assume : 
 * you have completed a clean install of Ubuntu 20.04 LTS operating system
 * you have user access with sudo grant
+  In my walkthrought i will use _demouser_ as user with home directory _/home/demouser_ with sudo grant
 * the linux have outbound internet connectivity (to reach cloud provider api managements endpoints)
+
+
 
 ### 1. Install CMDBuild
 The first step is to install the CMDB where we create the data model (the classes).
 I choose CMDBuild because it is very stable, configurable, and some very useful function to import-export data on a scheduled basis.
 Of coure you could choose your preferred cmdb software, this is only an example to drive you throught the discovery of the complete data model, relations, and since it is free and open source, it allow you to implement your solution totally free.
+
+a. go to the CMDBuild download page : [CMDBuild download](https://www.cmdbuild.org/en/download/latest-version?set_language=en)  and obtain the link to download the **.sh** file (this is full installer).
+   ie : `https://downloads.sourceforge.net/project/cmdbuild/3.3.1/cmdbuild-3.3.1.sh?ts=1615745143&r=https%3A%2F%2Fsourceforge.net%2Fprojects%2Fcmdbuild%2Ffiles%2F3.3.1%2Fcmdbuild-3.3.1.sh%2Fdownload`
+  
+b. download the installer script directly on the linux host.
+   `demouser@SRFBOOK2:~$ wget -O cmdbuild331.sh "https://downloads.sourceforge.net/project/cmdbuild/3.3.1/cmdbuild-3.3.1.sh?ts=1615745143&r=https%3A%2F%2Fsourceforge.net%2Fprojects%2Fcmdbuild%2Ffiles%2F3.3.1%2Fcmdbuild-3.3.1.sh%2Fdownload"`
+
+c. make the installer executable
+   `demouser@SRFBOOK2:~$ chmod +x cmdbuild331.sh`
+
+d. install some prerequisite
+   `demouser@SRFBOOK2:~$ sudo apt-get install unzip zip`
+   `demouser@SRFBOOK2:~$ sudo apt-get install postgresql`
+
+e. start postgresql database
+   `demouser@SRFBOOK2:~$ sudo service postgresql start
+     * Starting PostgreSQL 12 database server                                                                                     [ OK ]`
+ 
+f. create _cmdbuild_ user with password _cmdbuild01_
+   _Since this is a demo we don't have to bother security and we can configure the user as "superuser". This is not reccomended for production installation._
+   `demouser@SRFBOOK2:~$ sudo su - postgres
+    postgres@SRFBOOK2:~$ createuser --interactive --pwprompt
+    Enter name of role to add: cmdbuild
+    Enter password for new role:
+    Enter it again:
+    Shall the new role be a superuser? (y/n) y`
+
+
+e. run the text installer
+   `demouser@SRFBOOK2:~$ ./cmdbuild331.sh  install
+    CMDBuild interactive install wizard - welcome!
+    this wizard will guide you in the process of installing and configuring a new instance of CMDBuild!
+    tomcat install location </home/demouser/cmdbuild_30> :  
+    tomcat http port <8080>:
+    tomcat shutdown port (offset already applied) <8005>:
+    tomcat debug port (offset already applied) <8000>:
+
+    postrgres db <localhost:5432> :
+    postrgres admin account <postgres/postgres> : cmdbuild/cmdbuild01
+    WARNING: server version 12.0.6 is not supported, you may encounter problems
+    cmdbuild posrgres database name <cmdbuild_9c92> :
+    database dump to load <demo> : empty
+
+    we're ready to begin, this is your configuration:
+
+         tomcat: /home/demouser/cmdbuild_30
+         http port: 8080
+         shutdown port: 8005
+         debug port: 8000
+         postgres database: localhost:5432/cmdbuild_9c92
+         database dump: empty.dump.xz
+   
+   if everything is ok, press ENTER to begin installation
+   <press enter to begin>
+   BEGIN installation
+   install tomcat...
+   OK
+   create database...
+`
 
 ### 3. Install the Azure CLI
 
