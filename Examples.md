@@ -1,13 +1,4 @@
 
-### 3. Create the classes for the data model
-In this step you will create the CMDB data structures for importing the discovered data (eg: virtual machines, subscriptions, databases, and so on).
-**_Please refer to the 'datamodel' wiki page for the table descripting every single class._**
-
-To create classes for the datamodel you need to switch to the "administration module" of the CMDB clicking on the "gear icon" in the top-right.
-On the left menu, click **Classes>Standard** and then click the "+ Add class" button in the right panel to add a new class.
-Please note that you need to create a class for every object in the 'datamodel' wiki page you're interested into (eg: if you want to discover and import Azure resources only, you have to create classes for the Azure datamodel only). 
-
-Please pay attention creating the classes for the field names, type, and everything.
 
 
 
