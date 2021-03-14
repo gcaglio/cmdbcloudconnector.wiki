@@ -32,6 +32,7 @@ c. install some prerequisite
    1) install zip/unzip utility : `demouser@SRFBOOK2:~$ sudo apt-get install unzip zip net-tool`
    2) follow instruction on `https://www.postgresql.org/download/linux/ubuntu/` to enable the postgresql repo for postgresql-10
    3) install PostgreSQL 10 : `demouser@SRFBOOK2:~$ sudo apt-get update; sudo apt-get install postgresql-10`
+   4) install openjdk-11 : `demouser@SRFBOOK2:~$ sudo apt-get install openjdk-11-jre-headless`
 
 d. start postgresql database
    `demouser@SRFBOOK2:~$ sudo service postgresql start
@@ -78,6 +79,27 @@ f. make the installer executables and then run the text installer
    install tomcat...
    OK
    create database...
+   create database cmdbuild_2eca empty.dump.xz
+   apply patches
+   adjust configs
+   done
+   OK
+
+   cmdbuild successfully installed! you can find startup/shutdown scripts in dir /home/demouser/cmdbuild_30/bin
+`
+   The installer point you to two scripts to start and stop tomcat with the CMDBuild installation.
+   Start script : `/home/demouser/cmdbuild_30/bin/startup.sh`
+   Shutdown script : `/home/demouser/cmdbuild_30/bin/shutdown.sh`
+   
+g. Start the cmdbuild tomcat installation with the command
+   `demouser@SRFBOOK2:~$ /home/demouser/cmdbuild_30/bin/startup.sh
+    Using CATALINA_BASE:   /home/demouser/cmdbuild_30
+    Using CATALINA_HOME:   /home/demouser/cmdbuild_30
+    Using CATALINA_TMPDIR: /home/demouser/cmdbuild_30/temp
+    Using JRE_HOME:        /usr
+    Using CLASSPATH:       /home/demouser/cmdbuild_30/bin/bootstrap.jar:/home/demouser/cmdbuild_30/bin/tomcat-juli.jar
+    Using CATALINA_PID:    /home/demouser/cmdbuild_30/bin/catalina.pid
+    Tomcat started.
 `
 
 ### 3. Install the Azure CLI
