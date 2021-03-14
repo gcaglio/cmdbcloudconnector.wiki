@@ -1,3 +1,3 @@
 **Step-by-Step**
-* [install CMDBuild](./Install_CMDBuild)
-* [install Azure CLI](./Install_AZcli)
+* [1. install CMDBuild](./Install_CMDBuild)
+* [2. install Azure CLI](./Install_AZcli)
