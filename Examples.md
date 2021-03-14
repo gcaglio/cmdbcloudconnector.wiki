@@ -1,4 +1,3 @@
-# Example
 This page will help you install an open source CMDB and configure the _cmdbcloudconnector_ scripts to automate the import and the update of resources.
 
 ## My Choice
