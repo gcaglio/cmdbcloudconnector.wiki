@@ -28,18 +28,16 @@ a. go to the CMDBuild download page : [CMDBuild download](https://www.cmdbuild.o
 b. download the installer script directly on the linux host.
    `demouser@SRFBOOK2:~$ wget -O cmdbuild331.sh "https://downloads.sourceforge.net/project/cmdbuild/3.3.1/cmdbuild-3.3.1.sh?ts=1615745143&r=https%3A%2F%2Fsourceforge.net%2Fprojects%2Fcmdbuild%2Ffiles%2F3.3.1%2Fcmdbuild-3.3.1.sh%2Fdownload"`
 
-c. make the installer executable
-   `demouser@SRFBOOK2:~$ chmod +x cmdbuild331.sh`
+c. install some prerequisite
+   1) install zip/unzip utility : `demouser@SRFBOOK2:~$ sudo apt-get install unzip zip net-tool`
+   2) follow instruction on `https://www.postgresql.org/download/linux/ubuntu/` to enable the postgresql repo for postgresql-10
+   3) install PostgreSQL 10 : `demouser@SRFBOOK2:~$ sudo apt-get update; sudo apt-get install postgresql-10`
 
-d. install some prerequisite
-   `demouser@SRFBOOK2:~$ sudo apt-get install unzip zip`
-   `demouser@SRFBOOK2:~$ sudo apt-get install postgresql`
-
-e. start postgresql database
+d. start postgresql database
    `demouser@SRFBOOK2:~$ sudo service postgresql start
-     * Starting PostgreSQL 12 database server                                                                                     [ OK ]`
+     * Starting PostgreSQL 10 database server                                                                                     [ OK ]`
  
-f. create _cmdbuild_ user with password _cmdbuild01_
+e. create _cmdbuild_ user with password _cmdbuild01_
    _Since this is a demo we don't have to bother security and we can configure the user as "superuser". This is not reccomended for production installation._
    `demouser@SRFBOOK2:~$ sudo su - postgres
     postgres@SRFBOOK2:~$ createuser --interactive --pwprompt
@@ -49,8 +47,9 @@ f. create _cmdbuild_ user with password _cmdbuild01_
     Shall the new role be a superuser? (y/n) y`
 
 
-e. run the text installer
-   `demouser@SRFBOOK2:~$ ./cmdbuild331.sh  install
+f. make the installer executables and then run the text installer
+   `demouser@SRFBOOK2:~$ chmod +x cmdbuild331.sh
+    demouser@SRFBOOK2:~$ ./cmdbuild331.sh  install
     CMDBuild interactive install wizard - welcome!
     this wizard will guide you in the process of installing and configuring a new instance of CMDBuild!
     tomcat install location </home/demouser/cmdbuild_30> :  
