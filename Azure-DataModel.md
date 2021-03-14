@@ -10,7 +10,9 @@ Here you will find all the Azure entities tables to create classes for.
 ### Class attributes
 | Name | Description | Group | Mode | Show in grid | Show in reduced grid | Uniqe | Mandatory | Type | MaxLength | 
 |---|---|---|----|---|---|---|---|---|---|
-|SubscriptionId|Subscription Id| | Read only| | |V|V|String|50|
+|Code|Code| |Read only| | |V|V|String|100|
+|Description|Description| |Read only|V|V| | |String|255|
+|SubscriptionId|Subscription Id| | Read only|V| |V|V|String|50|
 |SubscriptionName|Subscription Name| | Read only| | | |V|String|255|
 |State|State| | Read only| | | | |String|50|
 |TenantId|Tenant Id| |Read only| | | |V|String|50|
