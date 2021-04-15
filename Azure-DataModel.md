@@ -79,3 +79,24 @@ Here you will find all the Azure entities tables to create classes for.
 |ResourceGroup|Resource Group| |Read only|V|V| |V|String|1000|
 
 
+## WebApp
+### Class properties
+| Field | Value |
+|---|---|
+| Name | AzureWebapp|
+| Description | Azure Webapp|
+### Class attributes
+| Name | Description | Group | Mode | Show in grid | Show in reduced grid | Uniqe | Mandatory | Type | MaxLength | 
+|---|---|---|----|---|---|---|---|---|---|
+|Code|Code| |Read only| | |V|V|String|100|
+|Description|Description| |Read only|V|V| |V|String|250|
+|InstanceId|Instance Id| |Read only| | |V|V|String|5000|
+|Name|Name| |Read only|V|V| |V|String|255|
+|Location|Location| |Read only|V|V| | |String|50|
+|DefaultHostname|Default hostname| |Read only|V|V| |V|String|255|
+|EnabledHostnames|Enabled hostname| |Read only| | | | |String|5000|
+|HttpsOnly|Https only| |Read only|V|V| | |String|50|
+|LastModifiedTimeUtc|Last modified time (Utc)| |Read only|V| | | |String|50|
+|PossibleOutbIpAddr|Outbound Ip addresses)| |Read only| | | | |String|1000|
+|ResourceGroup|Resource Group| |Read only|V|V| |V|String|1000|
+
